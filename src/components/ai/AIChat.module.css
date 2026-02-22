@@ -246,36 +246,24 @@
 
 /* Mobile */
 @media (max-width: 768px) {
+
+    /* Overlay: stessa logica desktop — la navbar ha z-index più alto quindi è
+       sempre accessibile. Padding top spinge il panel sotto la header. */
     .overlay {
-        /* Top padding clears the fixed header; bottom respects safe-area (notch/home bar) */
-        padding: calc(var(--header-height) + var(--space-s)) var(--space-m) max(var(--space-m), env(safe-area-inset-bottom));
-        align-items: stretch;
+        padding: calc(var(--header-height) + var(--space-m)) var(--space-m) var(--space-m);
+        align-items: center;
         justify-content: center;
-        background: linear-gradient(to top,
-                rgba(var(--color-bg-raw, 10 11 18), 0.92) 0%,
-                rgba(var(--color-bg-raw, 10 11 18), 0.55) 60%,
-                rgba(var(--color-bg-raw, 10 11 18), 0.2) 100%);
     }
 
+    /* Panel: larghezza piena, altezza massima calibrata per stare nello schermo */
     .panel {
         width: 100%;
         max-width: 100%;
         border-radius: 12px;
-        border: 1px solid var(--color-border);
-        /* Flex child fills exactly the overlay minus its padding — never overflows */
-        flex: 1;
-        min-height: 0;
-        /* critical: lets the flex child shrink below its content size */
-        max-height: none;
-        /* override desktop 55vh */
-    }
-
-    .panelHeader {
-        padding: var(--space-s) var(--space-m);
+        max-height: calc(100dvh - var(--header-height) - var(--space-m) * 3);
     }
 
     .messages {
-        padding: var(--space-m);
         gap: var(--space-s);
     }
 
@@ -284,15 +272,13 @@
         font-size: calc(var(--step--1) * 0.95);
     }
 
-    /* iOS zooms in on inputs with font-size < 16px — prevent by forcing 16px */
+    /* iOS zooms in on inputs con font-size < 16px */
     .input {
         font-size: 16px;
     }
 
     .inputRow {
-        padding: var(--space-s) var(--space-m);
-        /* Extra bottom padding so input is not hidden behind home-bar gesture area */
-        padding-bottom: max(var(--space-m), env(safe-area-inset-bottom));
+        padding-bottom: max(var(--space-s), env(safe-area-inset-bottom));
     }
 }
 
