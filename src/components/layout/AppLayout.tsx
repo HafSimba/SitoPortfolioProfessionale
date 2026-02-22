@@ -1,7 +1,7 @@
 import { Suspense, lazy, createContext, useContext } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
-import '../../i18n';
+// i18n is bootstrapped once in main.tsx — do NOT re-import here
 import { useTheme } from '../../hooks/useTheme';
 import { AIChatProvider } from '../../context/AIChatContext';
 

@@ -11,9 +11,9 @@
     --color-border: rgba(96, 104, 135, 0.2);
     --color-surface: rgba(96, 104, 135, 0.06);
 
-    /* Typographic families */
-    --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    /* Typographic families — variable fonts via @fontsource-variable */
+    --font-sans: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', 'Fira Code', 'Courier New', monospace;
 
     /* Typographic scale (fluid) */
     --step--1: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
