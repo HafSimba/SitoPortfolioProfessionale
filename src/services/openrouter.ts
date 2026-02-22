@@ -2,8 +2,7 @@
    OpenRouter API service — streaming chat completions
    ============================================================ */
 
-declare const __OR_KEY__: string;
-const API_KEY: string = __OR_KEY__;
+const API_KEY: string = import.meta.env.VITE_OPENROUTER_API_KEY ?? '';
 const BASE_URL = 'https://openrouter.ai/api/v1';
 
 export interface ChatMessage {

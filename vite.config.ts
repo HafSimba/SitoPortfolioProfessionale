@@ -9,8 +9,4 @@ export default defineConfig({
   plugins: [
     react(),
   ],
-  define: {
-    // Injected at build/dev time — bypasses .env parsing quirks
-    __OR_KEY__: JSON.stringify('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'),
-  },
 })
