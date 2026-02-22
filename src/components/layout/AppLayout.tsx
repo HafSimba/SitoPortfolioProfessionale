@@ -1,16 +1,16 @@
-import { Suspense, createContext, useContext } from 'react';
+import { Suspense, lazy, createContext, useContext } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import '../../i18n';
 import { useTheme } from '../../hooks/useTheme';
 import { AIChatProvider } from '../../context/AIChatContext';
 
-/* ── Pages ── */
-import Home from '../../pages/Home';
-import Work from '../../pages/Work';
-import WorkDetail from '../../pages/work/WorkDetail';
-import About from '../../pages/About';
-import Contact from '../../pages/Contact';
+/* ── Pages (lazy loaded — each page gets its own chunk) ── */
+const Home = lazy(() => import('../../pages/Home'));
+const Work = lazy(() => import('../../pages/Work'));
+const WorkDetail = lazy(() => import('../../pages/work/WorkDetail'));
+const About = lazy(() => import('../../pages/About'));
+const Contact = lazy(() => import('../../pages/Contact'));
 
 /* ── Layout ── */
 import { RootLayout } from './RootLayout';

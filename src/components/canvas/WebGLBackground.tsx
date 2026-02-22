@@ -3,19 +3,11 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { createNoise3D } from 'simplex-noise';
 import styles from './WebGLBackground.module.css';
+import { type ShapeKey } from '../../utils/shapeKey';
 
-/* ============================================================
-   Shape keys — one per route section
-   ============================================================ */
-export type ShapeKey = 'home' | 'work' | 'about' | 'contact';
-
-export function getShapeKey(pathname: string): ShapeKey {
-    const p = pathname.replace(/^\/en/, '');
-    if (p.startsWith('/work')) return 'work';
-    if (p.startsWith('/about')) return 'about';
-    if (p.startsWith('/contact')) return 'contact';
-    return 'home';
-}
+// Re-export so existing imports keep working
+export type { ShapeKey };
+export { getShapeKey } from '../../utils/shapeKey';
 
 /* ============================================================
    Compute target vertex positions for each shape.

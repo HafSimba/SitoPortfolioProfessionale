@@ -1,19 +1,25 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import { useEffect, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
 
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { CustomCursor } from '../cursor/CustomCursor';
-import { WebGLBackground, getShapeKey, type ShapeKey } from '../canvas/WebGLBackground';
-import { AIChat } from '../ai/AIChat';
 import { useLenis } from '../../hooks/useLenis';
 import { useAIChat } from '../../context/AIChatContext';
 import { useThemeContext } from './AppLayout';
+import { getShapeKey, type ShapeKey } from '../../utils/shapeKey';
 
-/* Pages where we pause the WebGL canvas to save GPU resources */
-// (removed — canvas visible on all pages)
+/* Lazy-load the entire Three.js stack — defers ~600 KB from the initial bundle */
+const WebGLBackground = lazy(() =>
+    import('../canvas/WebGLBackground').then((m) => ({ default: m.WebGLBackground }))
+);
+
+/* Lazy-load AIChat — react-markdown (~60 KB) only needed when chat is open */
+const AIChat = lazy(() =>
+    import('../ai/AIChat').then((m) => ({ default: m.AIChat }))
+);
 
 export function RootLayout() {
     const location = useLocation();
@@ -49,7 +55,9 @@ export function RootLayout() {
                 Portfolio di Gianluca Giaffreda — Gian
             </p>
 
-            <WebGLBackground pulsingRef={pulsingRef} themeRef={themeRef} shapeRef={shapeRef} />
+            <Suspense fallback={null}>
+                <WebGLBackground pulsingRef={pulsingRef} themeRef={themeRef} shapeRef={shapeRef} />
+            </Suspense>
 
             <CustomCursor />
 
@@ -65,7 +73,11 @@ export function RootLayout() {
 
             {/* AI Chat overlay */}
             <AnimatePresence>
-                {chatOpen && <AIChat key="ai-chat" lang={lang} />}
+                {chatOpen && (
+                    <Suspense fallback={null}>
+                        <AIChat key="ai-chat" lang={lang} />
+                    </Suspense>
+                )}
             </AnimatePresence>
         </>
     );
