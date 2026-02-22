@@ -36,11 +36,12 @@ export function AIChat({ lang }: { lang: 'it' | 'en' }) {
     const historyRef = useRef<ChatMessage[]>([]);
     const overlayRef = useRef<HTMLDivElement>(null);
 
-    // Lock overlay height to the viewport size at mount time,
-    // before the keyboard opens and shrinks the viewport on mobile.
+    // Lock overlay height using visualViewport (correct on mobile — excludes browser chrome).
+    // Falls back to window.innerHeight on older browsers.
     useEffect(() => {
         if (overlayRef.current) {
-            overlayRef.current.style.setProperty('--chat-overlay-h', `${window.innerHeight}px`);
+            const h = window.visualViewport?.height ?? window.innerHeight;
+            overlayRef.current.style.setProperty('--chat-overlay-h', `${h}px`);
         }
         // Only auto-focus on non-touch devices to avoid keyboard popping
         // immediately on mobile (which would shift the layout before the lock)

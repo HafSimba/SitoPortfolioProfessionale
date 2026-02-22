@@ -4,8 +4,9 @@
     top: 0;
     left: 0;
     width: 100%;
-    /* Use JS-locked height so mobile keyboard cannot shift layout */
-    height: var(--chat-overlay-h, 100vh);
+    /* dvh = dynamic viewport height — correct on mobile (adjusts for browser chrome)
+       JS var --chat-overlay-h is set at mount to prevent keyboard-resize shifts */
+    height: var(--chat-overlay-h, 100dvh);
     z-index: calc(var(--z-header) - 2);
     display: flex;
     align-items: center;
@@ -246,13 +247,14 @@
 /* Mobile */
 @media (max-width: 768px) {
     .overlay {
-        padding: var(--space-m);
-        align-items: center;
+        /* Top padding clears the fixed header; bottom respects safe-area (notch/home bar) */
+        padding: calc(var(--header-height) + var(--space-s)) var(--space-m) max(var(--space-m), env(safe-area-inset-bottom));
+        align-items: stretch;
         justify-content: center;
         background: linear-gradient(to top,
-                rgba(var(--color-bg-raw, 10 11 18), 0.75) 0%,
-                rgba(var(--color-bg-raw, 10 11 18), 0.35) 60%,
-                transparent 100%);
+                rgba(var(--color-bg-raw, 10 11 18), 0.92) 0%,
+                rgba(var(--color-bg-raw, 10 11 18), 0.55) 60%,
+                rgba(var(--color-bg-raw, 10 11 18), 0.2) 100%);
     }
 
     .panel {
@@ -260,7 +262,10 @@
         max-width: 100%;
         border-radius: 12px;
         border: 1px solid var(--color-border);
-        max-height: 65vh;
+        /* Flex child fills exactly the overlay minus its padding — never overflows */
+        flex: 1;
+        min-height: 0;   /* critical: lets the flex child shrink below its content size */
+        max-height: none; /* override desktop 55vh */
     }
 
     .panelHeader {
@@ -284,7 +289,8 @@
 
     .inputRow {
         padding: var(--space-s) var(--space-m);
-        padding-bottom: max(var(--space-s), env(safe-area-inset-bottom));
+        /* Extra bottom padding so input is not hidden behind home-bar gesture area */
+        padding-bottom: max(var(--space-m), env(safe-area-inset-bottom));
     }
 }
 
