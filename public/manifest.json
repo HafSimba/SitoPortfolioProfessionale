@@ -1,7 +1,7 @@
 {
-    "name": "Sharlee — Portfolio",
-    "short_name": "Sharlee",
-    "description": "Portfolio of Charles Bruyerre. Materializing shapes.",
+    "name": "GG Portfolio",
+    "short_name": "GG Portfolio",
+    "description": "Portfolio di Gianluca Giaffreda. Full Stack Developer, UI/UX Designer, AI Engineer.",
     "theme_color": "#606887",
     "background_color": "#f3f2f9",
     "display": "standalone",
