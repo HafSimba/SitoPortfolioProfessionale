@@ -264,8 +264,10 @@
         border: 1px solid var(--color-border);
         /* Flex child fills exactly the overlay minus its padding — never overflows */
         flex: 1;
-        min-height: 0;   /* critical: lets the flex child shrink below its content size */
-        max-height: none; /* override desktop 55vh */
+        min-height: 0;
+        /* critical: lets the flex child shrink below its content size */
+        max-height: none;
+        /* override desktop 55vh */
     }
 
     .panelHeader {
