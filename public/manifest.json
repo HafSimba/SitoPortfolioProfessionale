@@ -1,0 +1,21 @@
+{
+    "name": "Sharlee — Portfolio",
+    "short_name": "Sharlee",
+    "description": "Portfolio of Charles Bruyerre. Materializing shapes.",
+    "theme_color": "#606887",
+    "background_color": "#f3f2f9",
+    "display": "standalone",
+    "start_url": "/",
+    "icons": [
+        {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

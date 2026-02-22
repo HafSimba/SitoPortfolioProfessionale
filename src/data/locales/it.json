@@ -1,0 +1,67 @@
+{
+    "nav": {
+        "home": "Home",
+        "work": "Lavori",
+        "about": "Chi sono",
+        "contact": "Contatti"
+    },
+    "header": {
+        "brand": "gian/gianluca giaffreda"
+    },
+    "footer": {
+        "credit": "Progettato e sviluppato da Gian ©"
+    },
+    "home": {
+        "greeting": "Ciao, sono Gianluca Giaffreda",
+        "alias": "Ma puoi chiamarmi Gian",
+        "roles": "Full Stack Developer · UI/UX Designer · AI Engineer",
+        "cta_work": "Vedi i miei progetti",
+        "cta_about": "Scopri di più",
+        "cta_ai": "Chatta con Bittron AI",
+        "tagline": "Progettare e costruire esperienze digitali."
+    },
+    "work": {
+        "title": "Lavori",
+        "count_label": "progetti",
+        "view_project": "Vedi il progetto"
+    },
+    "about": {
+        "title": "Chi sono",
+        "role_1": "Full Stack Developer",
+        "role_2": "UI/UX Designer",
+        "role_3": "AI Engineer",
+        "location": "Basato in Italia",
+        "bio": "Sviluppatore Full Stack e UI/UX Designer con una forte inclinazione per l'intelligenza artificiale. Progetto e costruisco applicazioni web complete — dall'interfaccia all'architettura back-end — integrando modelli AI per creare esperienze digitali intelligenti e curate nei dettagli.",
+        "cv_link": "Scarica il mio CV",
+        "cv_aria": "Scarica CV — apre un file"
+    },
+    "contact": {
+        "title": "Contatti",
+        "tagline": "Progettiamo qualcosa insieme.",
+        "email": "gianlugiaffreda@gmail.com",
+        "phone": "345 033 3502",
+        "socials_title": "Trovami su",
+        "instagram": "Instagram",
+        "linkedin": "LinkedIn",
+        "github": "GitHub",
+        "instagram_aria": "Visita il profilo Instagram — apre una nuova scheda",
+        "linkedin_aria": "Visita il profilo LinkedIn — apre una nuova scheda",
+        "github_aria": "Visita il profilo GitHub — apre una nuova scheda"
+    },
+    "accessibility": {
+        "external_link": "apre in una nuova scheda",
+        "download": "scarica",
+        "arrow_right": "freccia destra",
+        "arrow_up_right": "link esterno",
+        "arrow_down": "scorri verso il basso o scarica",
+        "canvas_description": "Una forma tridimensionale animata che si trasforma e si materializza sullo sfondo, illustrando il concetto di costruire esperienze digitali.",
+        "theme_toggle_light": "Passa alla modalità chiara",
+        "theme_toggle_dark": "Passa alla modalità scura",
+        "lang_en": "Switch to English",
+        "lang_it": "Passa all'Italiano"
+    },
+    "language": {
+        "it": "IT",
+        "en": "EN"
+    }
+}

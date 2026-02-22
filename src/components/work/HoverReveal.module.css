@@ -1,0 +1,48 @@
+.reveal {
+    position: fixed;
+    width: 320px;
+    aspect-ratio: 4 / 3;
+    pointer-events: none;
+    z-index: var(--z-overlay);
+    transform: translate(-50%, -60%);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    will-change: transform, opacity;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    /* Fallback background when image is missing */
+    background: linear-gradient(135deg, #606887 0%, #f3f2f9 100%);
+    min-height: 100%;
+}
+
+.meta {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--space-s) var(--space-m);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.metaTitle {
+    font-family: var(--font-mono);
+    font-size: var(--step-0);
+    font-weight: 600;
+    color: #fff;
+}
+
+.metaDiscipline {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: rgba(255, 255, 255, 0.7);
+}

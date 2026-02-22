@@ -1,0 +1,67 @@
+{
+    "nav": {
+        "home": "Home",
+        "work": "Work",
+        "about": "About",
+        "contact": "Contact"
+    },
+    "header": {
+        "brand": "gian/gianluca giaffreda"
+    },
+    "footer": {
+        "credit": "Designed and developed by Gian ©"
+    },
+    "home": {
+        "greeting": "Hey, I'm Gianluca Giaffreda",
+        "alias": "But you can call me Gian",
+        "roles": "Full Stack Developer · UI/UX Designer · AI Engineer",
+        "cta_work": "See my projects",
+        "cta_about": "More about me",
+        "cta_ai": "Chat with Bittron AI",
+        "tagline": "Designing & building digital experiences."
+    },
+    "work": {
+        "title": "Work",
+        "count_label": "projects",
+        "view_project": "View project"
+    },
+    "about": {
+        "title": "About",
+        "role_1": "Full Stack Developer",
+        "role_2": "UI/UX Designer",
+        "role_3": "AI Engineer",
+        "location": "Based in Italy",
+        "bio": "Full Stack Developer and UI/UX Designer with a strong focus on artificial intelligence. I design and build complete web applications — from interface to back-end architecture — integrating AI models to craft intelligent, detail-oriented digital experiences.",
+        "cv_link": "Download my CV",
+        "cv_aria": "Download CV — opens file"
+    },
+    "contact": {
+        "title": "Contact",
+        "tagline": "Let's build something together.",
+        "email": "gianlugiaffreda@gmail.com",
+        "phone": "345 033 3502",
+        "socials_title": "Find me on",
+        "instagram": "Instagram",
+        "linkedin": "LinkedIn",
+        "github": "GitHub",
+        "instagram_aria": "Visit Instagram profile — opens new tab",
+        "linkedin_aria": "Visit LinkedIn profile — opens new tab",
+        "github_aria": "Visit GitHub profile — opens new tab"
+    },
+    "accessibility": {
+        "external_link": "opens in new tab",
+        "download": "download",
+        "arrow_right": "arrow right",
+        "arrow_up_right": "external link",
+        "arrow_down": "scroll down or download",
+        "canvas_description": "An animated three-dimensional shape that morphs and materialises in the background, illustrating the concept of materialising shapes.",
+        "theme_toggle_light": "Switch to light mode",
+        "theme_toggle_dark": "Switch to dark mode",
+        "lang_en": "Switch to English",
+        "lang_it": "Passa all'Italiano"
+    },
+    "language": {
+        "it": "IT",
+        "en": "EN"
+    }
+}

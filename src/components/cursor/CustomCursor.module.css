@@ -1,0 +1,23 @@
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    pointer-events: none;
+    z-index: var(--z-cursor);
+    will-change: transform;
+}
+
+/* Outer ring — separate element via ::after-like approach via CSS var */
+.cursor::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid var(--color-primary);
+    opacity: 0.4;
+    transition: opacity 0.2s ease;
+}

@@ -1,0 +1,129 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: var(--header-height);
+    gap: var(--space-m);
+}
+
+.tagline {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-s);
+}
+
+.taglinePrefix {
+    opacity: 0.4;
+}
+
+.greeting {
+    font-family: var(--font-sans);
+    font-size: var(--step-4);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    max-width: 14ch;
+}
+
+.alias {
+    font-family: var(--font-mono);
+    font-size: var(--step-1);
+    color: var(--color-text-muted);
+}
+
+.roles {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    opacity: 0.6;
+    letter-spacing: 0.04em;
+    margin-top: calc(-1 * var(--space-s));
+}
+
+.ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--font-mono);
+    font-size: var(--step-0);
+    padding: 0.7em 1.2em;
+    border-radius: 4px;
+    transition: opacity var(--duration-fast) ease,
+        transform var(--duration-fast) ease;
+}
+
+.cta:hover {
+    transform: translateX(3px);
+    opacity: 0.8;
+}
+
+.ctaPrimary {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+}
+
+.ctaSecondary {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+
+.ctaArrow {
+    transition: transform var(--duration-fast) ease;
+}
+
+.cta:hover .ctaArrow {
+    transform: translateX(3px);
+}
+
+/* AI Chat trigger button */
+.ctaAI {
+    background: none;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    gap: 0.6em;
+    cursor: none;
+    transition: color var(--duration-fast) ease,
+        border-color var(--duration-fast) ease;
+}
+
+.ctaAI:hover {
+    color: var(--color-text);
+    border-color: var(--color-text-muted);
+    transform: none;
+    opacity: 1;
+}
+
+/* Pulsing dot indicator */
+.aiDot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+    animation: pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.35;
+        transform: scale(0.7);
+    }
+}

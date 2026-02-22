@@ -1,0 +1,36 @@
+.section {
+    padding-top: calc(var(--header-height) + var(--space-xl));
+    padding-bottom: var(--space-2xl);
+    min-height: 100vh;
+    position: relative;
+}
+
+.header {
+    margin-bottom: var(--space-m);
+}
+
+.countBlock {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-s);
+}
+
+.count {
+    font-family: var(--font-mono);
+    font-size: var(--step-4);
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1;
+}
+
+.countLabel {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    text-transform: lowercase;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+}

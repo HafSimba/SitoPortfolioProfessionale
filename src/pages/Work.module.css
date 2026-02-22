@@ -1,0 +1,24 @@
+.page {
+    padding-top: calc(var(--header-height) + var(--space-xl));
+    padding-bottom: var(--space-2xl);
+}
+
+.heading {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3em;
+    margin-bottom: var(--space-s);
+}
+
+.headingPrefix {
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
+    font-size: var(--step-3);
+}
+
+.heading h1 {
+    font-family: var(--font-mono);
+    font-size: var(--step-3);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
