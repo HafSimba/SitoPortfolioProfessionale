@@ -246,6 +246,13 @@ export function AIChat({ lang }: { lang: 'it' | 'en' }) {
                         )}
                     </button>
                 </div>
+
+                {/* Service availability notice */}
+                <p className={styles.serviceAlert} role="note">
+                    {lang === 'it'
+                        ? '⚠ disponibilità soggetta al provider AI — possibili disservizi'
+                        : '⚠ availability subject to AI provider — possible outages'}
+                </p>
             </motion.div>
         </motion.div>
     );
