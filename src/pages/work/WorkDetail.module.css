@@ -18,7 +18,7 @@
 }
 
 .backLink:hover {
-    color: var(--color-text);
+    color: var(--color-primary);
     transform: translateX(-4px);
 }
 
@@ -86,7 +86,7 @@
 }
 
 .coverFallback {
-    background: linear-gradient(135deg, #606887 0%, #f3f2f9 100%);
+    background: linear-gradient(135deg, #3d5af1 0%, #c8d0ff 100%);
 }
 
 /* Body */

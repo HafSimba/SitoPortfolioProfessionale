@@ -73,8 +73,9 @@
 }
 
 .closeBtn:hover {
-    color: var(--color-text);
-    border-color: var(--color-text-muted);
+    background: var(--gradient-chrome);
+    color: var(--color-chrome-text);
+    border-color: transparent;
 }
 
 .divider {
@@ -218,8 +219,9 @@
 }
 
 .sendBtn:not(:disabled):hover {
-    color: var(--color-text);
-    border-color: var(--color-text-muted);
+    background: var(--gradient-chrome);
+    color: var(--color-chrome-text);
+    border-color: transparent;
 }
 
 .sendBtn:disabled {
@@ -343,8 +345,9 @@
 }
 
 .internalLink:hover {
-    background-color: var(--color-primary);
-    color: var(--color-bg);
+    background: var(--gradient-chrome);
+    color: var(--color-chrome-text);
+    border-color: transparent;
 }
 
 .mdLi {

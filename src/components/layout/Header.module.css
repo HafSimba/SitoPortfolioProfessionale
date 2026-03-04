@@ -31,7 +31,8 @@
 }
 
 .brand:hover {
-    opacity: 0.6;
+    color: var(--color-primary);
+    opacity: 1;
 }
 
 .brandPrefix {
@@ -64,12 +65,13 @@
 }
 
 .navLink:hover {
-    color: var(--color-text);
-    background-color: var(--color-surface);
+    background: var(--gradient-chrome);
+    color: var(--color-chrome-text);
 }
 
 .navLink.active {
-    color: var(--color-text);
+    color: var(--color-primary);
+    background: var(--color-surface);
 }
 
 .navIndex {
@@ -102,8 +104,9 @@
 
 .langBtn:hover,
 .themeBtn:hover {
-    color: var(--color-text);
-    border-color: var(--color-text-muted);
+    background: var(--gradient-chrome);
+    color: var(--color-chrome-text);
+    border-color: transparent;
 }
 
 /* Mobile — collapse nav */

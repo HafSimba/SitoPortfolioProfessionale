@@ -5,13 +5,12 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background-color: var(--color-primary);
+    background: var(--gradient-chrome);
     pointer-events: none;
     z-index: var(--z-cursor);
     will-change: transform;
 }
 
-/* Outer ring — separate element via ::after-like approach via CSS var */
 .cursor::after {
     content: '';
     position: absolute;

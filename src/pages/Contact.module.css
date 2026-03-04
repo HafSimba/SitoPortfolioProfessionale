@@ -26,7 +26,8 @@
 }
 
 .email:hover {
-    opacity: 0.5;
+    color: var(--color-primary);
+    opacity: 1;
 }
 
 .socials {
@@ -70,7 +71,8 @@
 }
 
 .directLink:hover {
-    opacity: 0.5;
+    color: var(--color-primary);
+    opacity: 1;
     transform: translateX(4px);
 }
 
@@ -93,7 +95,8 @@
 }
 
 .socialLink:hover {
-    opacity: 0.6;
+    color: var(--color-primary);
+    opacity: 1;
     transform: translateX(4px);
 }
 

@@ -1,31 +1,25 @@
-import { useEffect, useState, useRef } from 'react';
-import { motion, useSpring, useMotionValue } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, useMotionValue } from 'framer-motion';
 import styles from './CustomCursor.module.css';
 
 /**
  * Custom cursor — rendered only on fine-pointer (desktop) devices.
- * Follows the mouse with spring damping for a "lagging" feel.
- * Scales up when hovering interactive elements marked with data-cursor="hover".
+ * Tracks the mouse 1:1 with no lag. Scale spring only on hover.
  */
 export function CustomCursor() {
     const [isVisible, setIsVisible] = useState(false);
     const [isHover, setIsHover] = useState(false);
 
-    const rawX = useMotionValue(0);
-    const rawY = useMotionValue(0);
-
-    const x = useSpring(rawX, { stiffness: 300, damping: 28, mass: 0.5 });
-    const y = useSpring(rawY, { stiffness: 300, damping: 28, mass: 0.5 });
-
-    const rafRef = useRef<number>(0);
+    const x = useMotionValue(0);
+    const y = useMotionValue(0);
 
     useEffect(() => {
         /* Only activate on devices with a fine pointer (mouse/trackpad) */
         if (!window.matchMedia('(pointer: fine)').matches) return;
 
         const onMove = (e: MouseEvent) => {
-            rawX.set(e.clientX);
-            rawY.set(e.clientY);
+            x.set(e.clientX);
+            y.set(e.clientY);
             if (!isVisible) setIsVisible(true);
         };
 
@@ -50,9 +44,8 @@ export function CustomCursor() {
             document.removeEventListener('mouseenter', onEnter);
             document.removeEventListener('mouseleave', onLeave);
             document.removeEventListener('mouseover', onMouseOver);
-            cancelAnimationFrame(rafRef.current);
         };
-    }, [rawX, rawY, isVisible]);
+    }, [x, y, isVisible]);
 
     if (!isVisible) return null;
 

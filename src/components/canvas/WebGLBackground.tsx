@@ -32,18 +32,18 @@ function computeTargetPositions(
 
         let tx = ox, ty = oy, tz = oz;
 
-        /* ---- WORK: valigetta — box projection + maniglia ad arco ---- */
+        /* ---- WORK: valigetta — corpo rettangolare + maniglia ad arco ---- */
         if (shapeKey === 'work') {
-            // Box half-dimensions (wide, flat, moderate depth)
-            const hx = 1.52;
-            const hy = 0.80;
-            const hz = 1.02;
+            // Proporzioni briefcase: larga, piatta, profondità media
+            const hx = 1.58;  // semi-larghezza → totale 3.16
+            const hy = 0.70;  // semi-altezza   → totale 1.40 (flat)
+            const hz = 0.92;  // semi-profondità → totale 1.84
 
             const absNx = Math.abs(nx);
             const absNy = Math.abs(ny);
             const absNz = Math.abs(nz);
 
-            // Ray-box intersection: smallest t puts vertex on nearest face
+            // Ray-box intersection: il t più piccolo proietta il vertice sulla faccia più vicina
             const txB = absNx > 0.001 ? hx / absNx : Infinity;
             const tyB = absNy > 0.001 ? hy / absNy : Infinity;
             const tzB = absNz > 0.001 ? hz / absNz : Infinity;
@@ -53,51 +53,64 @@ function computeTargetPositions(
             ty = ny * tBox;
             tz = nz * tBox;
 
-            // Maniglia: vertici nella calotta polare superiore → arco parabolico
+            // Maniglia: calotta polare superiore → arco semicircolare centrato
             const xzLen = Math.sqrt(nx * nx + nz * nz);
-            const capR = 0.44; // raggio della calotta (in coordinate normalizzate)
+            const capR = 0.36; // calotta stretta → selezione pulita dei vertici maniglia
             if (ny > 0 && xzLen < capR) {
-                const u = nx / capR;             // -1 (sinistra) → +1 (destra)
-                const archHalfW = 0.40;          // metà larghezza maniglia
-                const archHeight = 0.38;         // altezza dell'arco sopra il box
-                const archBaseY = hy + 0.05;   // attacco della maniglia (top del box)
+                const u = Math.max(-1, Math.min(1, nx / capR)); // [-1,+1] lungo X
 
+                const archHalfW = 0.62;  // metà larghezza maniglia (40% del box)
+                const archHeight = 0.54; // altezza arco sopra il tetto del box
+                const baseY = hy;   // attacco esatto al tetto — nessun gap
+
+                // Semicerchio: al centro l'arco è al picco, agli estremi tocca il box
                 tx = u * archHalfW;
-                ty = archBaseY + archHeight * (1.0 - u * u); // parabola: picco al centro
-                tz = nz * 0.10;                 // maniglia sottile in Z
+                ty = baseY + archHeight * Math.sqrt(Math.max(0, 1 - u * u));
+                tz = nz * 0.07; // cinghia sottile in Z
             }
 
-            /* ---- ABOUT: busto utente ---- */
+            /* ---- ABOUT: icona persona — testa + collo + busto ---- */
         } else if (shapeKey === 'about') {
-            if (ny > 0.30) {
-                // Testa — sfera compatta spostata in alto, leggermente più profonda in Z
-                tx = ox * 0.70;
-                ty = oy * 0.70 + 0.32;
-                tz = oz * 0.78; // Z leggermente > X → testa non schiacciata
-            } else if (ny > 0.05) {
-                // Collo — stretto cilindro, X e Z disaccoppiati
-                const α = (ny - 0.05) / (0.30 - 0.05);
-                const xS = 0.17 + 0.53 * α; // 0.17 (fondo) → 0.70 (attacco testa)
-                const zS = 0.22 + 0.56 * α; // leggermente più largo in Z
-                tx = nx * r * xS;
-                ty = oy;
-                tz = nz * r * zS;
-            } else if (ny > -0.32) {
-                // Spalle / petto — X largo, Z con vera profondità (busto reale)
-                const β = (ny + 0.32) / (0.05 + 0.32);
-                const xS = 0.95 + 0.60 * β; // 0.95 (vita) → 1.55 (spalle)
-                const zS = 0.62 + 0.28 * β; // 0.62 (vita) → 0.90 (spalle/petto)
-                tx = nx * r * xS;
-                ty = oy * 0.82;
-                tz = nz * r * zS;
+            const NECK_TOP = 0.26;  // soglia testa/collo
+            const NECK_BOT = 0.09;  // soglia collo/busto
+
+            const headR = 1.0;   // raggio sfera testa
+            const headCY = 0.76;   // centro Y della testa
+
+            const neckR = 0.17;  // raggio cilindro collo (stretto)
+            const neckTopY = 0.24;  // Y in cui il collo si stacca dalla testa
+            const neckBotY = 0.04;  // Y in cui il collo si attacca al busto
+
+            if (ny > NECK_TOP) {
+                // TESTA — sfera uniforme
+                tx = nx * headR;
+                ty = ny * headR + headCY;
+                tz = nz * headR;
+
+            } else if (ny > NECK_BOT) {
+                // COLLO — cilindro stretto, Y lineare tra neckTopY e neckBotY
+                const xzLen = Math.sqrt(nx * nx + nz * nz) || 0.001;
+                const β = (ny - NECK_BOT) / (NECK_TOP - NECK_BOT); // 1=top, 0=bot
+                tx = (nx / xzLen) * neckR;
+                ty = neckBotY + β * (neckTopY - neckBotY);
+                tz = (nz / xzLen) * neckR;
+
             } else {
-                // Torso inferiore — X si stringe, Z rimane presente
-                const γ = Math.max(0, (ny + 1.0) / (1.0 - 0.32));
-                const xS = 0.48 + 0.47 * γ;
-                const zS = 0.50 + 0.12 * γ;
-                tx = nx * r * xS;
-                ty = oy * 0.68;
-                tz = nz * r * zS;
+                // BUSTO — mezzovale con top ad arco che parte dal fondo del collo
+                const bodyW = 1.28;   // semi-larghezza spalle
+                const bodyD = 0.70;   // semi-profondità (Z)
+                const archTopY = 0.02;   // picco arco al centro (raccordo con collo)
+                const archDrop = 0.28;   // caduta dell'arco verso i lati
+                const bodyBotY = -1.06;  // fondo del busto
+
+                const xzLen = Math.sqrt(nx * nx + nz * nz) || 0.001;
+                tx = (nx / xzLen) * bodyW;
+                tz = (nz / xzLen) * bodyD;
+
+                const α = Math.max(0, (NECK_BOT - ny) / (NECK_BOT + 1.0));
+                const xFrac = Math.abs(tx) / bodyW;
+                const topY = archTopY - archDrop * xFrac * xFrac;
+                ty = topY + α * (bodyBotY - topY);
             }
 
             /* ---- CONTACT: cornetta telefonica ---- */
@@ -172,10 +185,13 @@ function MorphingShape({ pulsingRef, themeRef, shapeRef }: MorphingShapeProps) {
     // Track last shape key to detect navigation changes
     const lastShape = useRef<ShapeKey>('home');
 
-    const normalColor = useMemo(() => new THREE.Color('#606887'), []);
-    const pulseDark = useMemo(() => new THREE.Color('#f5c518'), []); // yellow
-    const pulseLight = useMemo(() => new THREE.Color('#7c3aed'), []); // purple
-    const lerpColor = useMemo(() => new THREE.Color('#606887'), []);
+    // Per-vertex colour buffer (rainbow in light, slate in dark)
+    const colorBuf = useMemo(() => {
+        const buf = new Float32Array(geo.attributes.position.count * 3);
+        geo.setAttribute('color', new THREE.BufferAttribute(buf, 3));
+        return buf;
+    }, [geo]);
+    const hslColor = useMemo(() => new THREE.Color(), []);
 
     useFrame(({ clock }) => {
         const t = clock.getElapsedTime();
@@ -212,21 +228,49 @@ function MorphingShape({ pulsingRef, themeRef, shapeRef }: MorphingShapeProps) {
         }
 
         geo.attributes.position.needsUpdate = true;
-        geo.computeVertexNormals();
+        // flatShading computes face normals at render time — no need to recompute vertex normals
 
         meshRef.current.rotation.y = t * 0.08;
         meshRef.current.rotation.x = t * 0.04;
 
-        /* Pulse color when AI is responding */
-        if (pulsingRef?.current && matRef.current) {
-            const blink = (Math.sin(t * 8) + 1) / 2;
-            const target = themeRef?.current === 'light' ? pulseLight : pulseDark;
-            lerpColor.copy(normalColor).lerp(target, blink * 0.85);
-            matRef.current.color.copy(lerpColor);
-            matRef.current.emissiveIntensity = blink * 0.3;
-        } else if (matRef.current) {
-            matRef.current.color.copy(normalColor);
-            matRef.current.emissiveIntensity = 0;
+        const isLight = themeRef?.current === 'light';
+        const pulsing = pulsingRef?.current ?? false;
+        const blink = pulsing ? (Math.sin(t * 8) + 1) / 2 : 0;
+
+        /* Per-vertex colours: rainbow spectrum in light theme, slate in dark */
+        const count = geo.attributes.position.count;
+        const posArr = geo.attributes.position.array as Float32Array;
+        for (let i = 0; i < count; i++) {
+            const px = posArr[i * 3], py = posArr[i * 3 + 1], pz = posArr[i * 3 + 2];
+            const pr = Math.sqrt(px * px + py * py + pz * pz) || 1;
+            if (isLight) {
+                // Hue cycles across the Y axis + slow time drift
+                const hue = ((py / pr * 0.5 + 0.5) + t * 0.10) % 1;
+                const lightness = pulsing ? 0.52 + blink * 0.18 : 0.52;
+                hslColor.setHSL(hue, 1.0, lightness);
+            } else {
+                // Dark theme: uniform slate, pulse drifts toward gold
+                if (pulsing) {
+                    hslColor.setHSL(0.13 * blink, 0.55 * blink, 0.42 + blink * 0.15);
+                } else {
+                    hslColor.set('#606887');
+                }
+            }
+            colorBuf[i * 3] = hslColor.r;
+            colorBuf[i * 3 + 1] = hslColor.g;
+            colorBuf[i * 3 + 2] = hslColor.b;
+        }
+        (geo.attributes.color as THREE.BufferAttribute).needsUpdate = true;
+
+        /* Material properties — lerped per theme */
+        if (matRef.current) {
+            const tgtRoughness = isLight ? 0.10 : 0.38;
+            const tgtMetalness = isLight ? 0.82 : 0.22;
+            const tgtOpacity = isLight ? 0.88 : 0.80;
+            matRef.current.roughness += (tgtRoughness - matRef.current.roughness) * 0.04;
+            matRef.current.metalness += (tgtMetalness - matRef.current.metalness) * 0.04;
+            matRef.current.opacity += (tgtOpacity - matRef.current.opacity) * 0.04;
+            matRef.current.emissiveIntensity = pulsing ? blink * 0.25 : 0;
         }
     });
 
@@ -234,14 +278,14 @@ function MorphingShape({ pulsingRef, themeRef, shapeRef }: MorphingShapeProps) {
         <mesh ref={meshRef} geometry={geo}>
             <meshPhysicalMaterial
                 ref={matRef}
-                color="#606887"
-                emissive="#f5c518"
+                vertexColors
+                emissive="#ffffff"
                 emissiveIntensity={0}
-                roughness={0.4}
-                metalness={0.15}
-                wireframe={false}
+                roughness={0.38}
+                metalness={0.22}
+                flatShading
                 transparent
-                opacity={0.55}
+                opacity={0.80}
             />
         </mesh>
     );

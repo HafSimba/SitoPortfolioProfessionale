@@ -3,13 +3,17 @@
    ============================================================ */
 
 :root {
-    /* Colour tokens */
-    --color-primary: #606887;
-    --color-bg: #f3f2f9;
-    --color-text: #1a1a2e;
-    --color-text-muted: #606887;
-    --color-border: rgba(96, 104, 135, 0.2);
-    --color-surface: rgba(96, 104, 135, 0.06);
+    /* Colour tokens — light / chrome theme */
+    --color-primary: #3d5af1;
+    --color-bg: #f5f6ff;
+    --color-text: #08091f;
+    --color-text-muted: #3742a8;
+    --color-border: rgba(61, 90, 241, 0.20);
+    --color-surface: rgba(61, 90, 241, 0.07);
+
+    /* Chrome accent — used on interactive element hovers (light theme) */
+    --gradient-chrome: linear-gradient(135deg, #c8d0ff 0%, #7b93fa 35%, #3d5af1 70%, #1e3fc0 100%);
+    --color-chrome-text: #ffffff;
 
     /* Typographic families — variable fonts via @fontsource-variable */
     --font-sans: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -61,6 +65,9 @@
     --color-text-muted: #a0a5c0;
     --color-border: rgba(243, 242, 249, 0.1);
     --color-surface: rgba(243, 242, 249, 0.04);
+    /* In dark theme chrome gradient is replaced by a flat subtle hover */
+    --gradient-chrome: rgba(243, 242, 249, 0.08);
+    --color-chrome-text: #f3f2f9;
 }
 
 /* ========================

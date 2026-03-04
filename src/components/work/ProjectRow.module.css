@@ -14,7 +14,8 @@
 }
 
 .link:hover .title {
-    opacity: 0.6;
+    color: var(--color-primary);
+    opacity: 1;
 }
 
 .arrow {
