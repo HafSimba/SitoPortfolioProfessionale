@@ -35,7 +35,7 @@ export const projects: Project[] = [
     {
         id: 'project-8gz0e',
         order: 3,
-        title: 'Progetto Web',
+        title: 'TrAInerProject',
         discipline: 'Web Development',
         year: 2026,
         description:
