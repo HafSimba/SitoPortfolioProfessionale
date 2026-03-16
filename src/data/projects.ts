@@ -32,6 +32,19 @@ export const projects: Project[] = [
         assets: [],
         url: 'https://gianluca-giaffreda.vercel.app',
     },
+    {
+        id: 'project-8gz0e',
+        order: 3,
+        title: 'Progetto Web',
+        discipline: 'Web Development',
+        year: 2026,
+        description:
+            'Progetto web sviluppato e pubblicato su Vercel.',
+        credits: [],
+        coverImage: '/images/projects/project-8gz0e-cover.jpg',
+        assets: [],
+        url: 'https://project-8gz0e.vercel.app/',
+    },
 ];
 
 export const getProjectById = (id: string): Project | undefined =>
