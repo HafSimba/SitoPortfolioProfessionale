@@ -33,8 +33,21 @@ export const projects: Project[] = [
         url: 'https://cleanroomitalia.com/',
     },
     {
-        id: 'portfolio-interattivo',
+        id: 'trainer-ai-delta',
         order: 3,
+        title: 'Progetto Tesina Corso ITS',
+        discipline: 'Trainer AI Delta / Web Development',
+        year: 2026,
+        description:
+            'Progetto tesina del corso ITS realizzato come Trainer AI Delta, con focus su sviluppo web e presentazione del concept in una piattaforma pubblicata online.',
+        credits: [],
+        coverImage: '/favicon.svg',
+        assets: [],
+        url: 'https://trainer-ai-delta.vercel.app/',
+    },
+    {
+        id: 'portfolio-interattivo',
+        order: 4,
         title: 'Portfolio Interattivo',
         discipline: 'ex Sito Portfolio / UX 3D Test',
         year: 2025,
