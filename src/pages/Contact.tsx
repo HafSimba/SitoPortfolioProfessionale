@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa';
-import { MdEmail, MdPhone } from 'react-icons/md';
+import { MdEmail } from 'react-icons/md';
 import { staggerContainer, fadeUp, fadeIn, fadeLeft } from '../utils/animations';
 import styles from './Contact.module.css';
 
@@ -49,16 +49,6 @@ export default function Contact() {
                 >
                     <MdEmail className={styles.directIcon} aria-hidden="true" />
                     <span>{t('contact.email')}</span>
-                </motion.a>
-                <motion.a
-                    href={`tel:+39${t('contact.phone').replace(/\s/g, '')}`}
-                    className={styles.directLink}
-                    data-cursor="hover"
-                    aria-label={`Chiama ${t('contact.phone')}`}
-                    variants={fadeLeft}
-                >
-                    <MdPhone className={styles.directIcon} aria-hidden="true" />
-                    <span>{t('contact.phone')}</span>
                 </motion.a>
             </motion.div>
 

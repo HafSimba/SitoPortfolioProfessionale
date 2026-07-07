@@ -20,8 +20,21 @@ export const projects: Project[] = [
         url: 'https://freccia-nera.vercel.app',
     },
     {
-        id: 'portfolio-interattivo',
+        id: 'cleanroom-italia',
         order: 2,
+        title: 'Cleanroom Italia',
+        discipline: 'BAIT Service / Stagista',
+        year: 2026,
+        description:
+            'Sito web realizzato per Cleanroom Italia durante lo stage presso BAIT Service, con focus su presentazione aziendale, chiarezza informativa e navigazione responsive.',
+        credits: [],
+        coverImage: '/images/projects/cleanroomitalia-cover.jpg',
+        assets: [],
+        url: 'https://cleanroomitalia.com/',
+    },
+    {
+        id: 'portfolio-interattivo',
+        order: 3,
         title: 'Portfolio Interattivo',
         discipline: 'ex Sito Portfolio / UX 3D Test',
         year: 2025,

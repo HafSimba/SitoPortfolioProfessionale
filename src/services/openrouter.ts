@@ -92,7 +92,7 @@ export async function streamChat(
             body: JSON.stringify({
                 model: 'nvidia/nemotron-3-nano-30b-a3b:free',
                 messages: [SYSTEM_PROMPT, ...messages],
-                stream: false,
+                stream: true,
                 max_tokens: 400,
             }),
         });
@@ -105,10 +105,74 @@ export async function streamChat(
             throw new Error(`OpenRouter error: ${response.status} ${response.statusText} — ${body.slice(0, 200)}`);
         }
 
-        const json = await response.json();
-        console.debug('[Bittron response]', json);
-        const text: string = json.choices?.[0]?.message?.content ?? '';
-        if (text) onChunk(text);
+        if (!response.body) {
+            throw new Error('Risposta streaming non disponibile dal provider AI.');
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+
+            const events = buffer.split('\n\n');
+            buffer = events.pop() ?? '';
+
+            for (const event of events) {
+                const lines = event
+                    .split('\n')
+                    .map((line) => line.trim())
+                    .filter((line) => line.startsWith('data:'));
+
+                for (const line of lines) {
+                    const payload = line.slice(5).trim();
+                    if (!payload || payload === '[DONE]') {
+                        continue;
+                    }
+
+                    const json = JSON.parse(payload) as {
+                        choices?: Array<{
+                            delta?: { content?: string };
+                        }>;
+                    };
+
+                    const chunk = json.choices?.[0]?.delta?.content ?? '';
+                    if (chunk) {
+                        onChunk(chunk);
+                    }
+                }
+            }
+        }
+
+        if (buffer.trim()) {
+            const lines = buffer
+                .split('\n')
+                .map((line) => line.trim())
+                .filter((line) => line.startsWith('data:'));
+
+            for (const line of lines) {
+                const payload = line.slice(5).trim();
+                if (!payload || payload === '[DONE]') {
+                    continue;
+                }
+
+                const json = JSON.parse(payload) as {
+                    choices?: Array<{
+                        delta?: { content?: string };
+                    }>;
+                };
+
+                const chunk = json.choices?.[0]?.delta?.content ?? '';
+                if (chunk) {
+                    onChunk(chunk);
+                }
+            }
+        }
+
         onDone();
     } catch (err) {
         onError(err instanceof Error ? err : new Error(String(err)));

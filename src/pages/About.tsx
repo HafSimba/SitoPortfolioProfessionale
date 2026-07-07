@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MdLocationOn } from 'react-icons/md';
 import { Arrow } from '../components/ui/Arrow';
 import { staggerContainer, fadeUp, fadeIn, fadeLeft } from '../utils/animations';
+import gianImage from '../assets/Gian.png';
 import styles from './About.module.css';
 
 export default function About() {
@@ -67,7 +68,7 @@ export default function About() {
                 <motion.div className={styles.portraitCol} variants={fadeUp}>
                     <div className={styles.portraitFrame}>
                         <img
-                            src="/images/portrait.jpg"
+                            src={gianImage}
                             alt="Portrait of Gianluca Giaffreda"
                             className={styles.portrait}
                             loading="lazy"
