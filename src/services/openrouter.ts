@@ -84,7 +84,7 @@ export async function streamChat(
         const response = await fetch(`${BASE_URL}/chat/completions`, {
             method: 'POST',
             headers: {
-                Authorization: `Bearer ${API_KEY}`,
+                Authorization: 'Bearer ' + API_KEY,
                 'Content-Type': 'application/json',
                 'HTTP-Referer': window.location.origin,
                 'X-Title': 'Bittron - Gian Portfolio AI',
