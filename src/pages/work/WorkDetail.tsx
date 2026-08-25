@@ -1,7 +1,7 @@
 import { useParams, Link, useLocation, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { getProjectById } from '../../data/projects';
+import { getProjectById } from '../../features/work/projects';
 import { Arrow } from '../../components/ui/Arrow';
 import styles from './WorkDetail.module.css';
 

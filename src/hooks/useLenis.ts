@@ -1,39 +1,31 @@
 import { useEffect } from 'react';
-import Lenis from 'lenis';
 
-let lenisInstance: Lenis | null = null;
-
-/**
- * Initialises Lenis smooth scroll globally.
- * Runs at the App root — call only once.
- */
-export function useLenis(): void {
+export function useLenis() {
     useEffect(() => {
-        lenisInstance = new Lenis({
-            duration: 1.2,
-            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            orientation: 'vertical',
-            smoothWheel: true,
+        let disposed = false;
+        let frame = 0;
+        let destroy = () => {};
+
+        void import('lenis').then(({ default: Lenis }) => {
+            if (disposed) return;
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (time) => Math.min(1, 1.001 - 2 ** (-10 * time)),
+                orientation: 'vertical',
+                smoothWheel: true,
+            });
+            const tick = (time: number) => {
+                lenis.raf(time);
+                frame = requestAnimationFrame(tick);
+            };
+            frame = requestAnimationFrame(tick);
+            destroy = () => lenis.destroy();
         });
 
-        let rafId: number;
-
-        function raf(time: number) {
-            lenisInstance?.raf(time);
-            rafId = requestAnimationFrame(raf);
-        }
-
-        rafId = requestAnimationFrame(raf);
-
         return () => {
-            cancelAnimationFrame(rafId);
-            lenisInstance?.destroy();
-            lenisInstance = null;
+            disposed = true;
+            cancelAnimationFrame(frame);
+            destroy();
         };
     }, []);
-}
-
-/** Exposes the Lenis instance for imperative scroll control (e.g. from Three.js tick). */
-export function getLenis(): Lenis | null {
-    return lenisInstance;
 }

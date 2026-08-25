@@ -1,7 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Arrow } from '../ui/Arrow';
-import type { Project } from '../../types';
+import { Arrow } from '../../../components/ui/Arrow';
+import { getLocale, localizePath } from '../../../utils/locale';
+import type { Project } from '../types';
 import styles from './ProjectRow.module.css';
 
 const arrowVariants = {
@@ -17,7 +18,7 @@ interface ProjectRowProps {
 
 export function ProjectRow({ project, onMouseEnter, onMouseLeave }: ProjectRowProps) {
     const location = useLocation();
-    const prefix = location.pathname.startsWith('/en') ? '/en' : '';
+    const locale = getLocale(location.pathname);
 
     const inner = (
         <>
@@ -62,7 +63,7 @@ export function ProjectRow({ project, onMouseEnter, onMouseLeave }: ProjectRowPr
                 </a>
             ) : (
                 <Link
-                    to={`${prefix}${project.detailPath ?? `/work/${project.id}`}`}
+                    to={localizePath(project.detailPath ?? `/work/${project.id}`, locale)}
                     className={styles.link}
                     aria-label={`View project: ${project.title}`}
                 >

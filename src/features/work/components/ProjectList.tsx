@@ -1,19 +1,21 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence } from 'framer-motion';
-import { projects } from '../../data/projects';
+import { AnimatePresence, useMotionValue } from 'framer-motion';
+import { projects } from '../projects';
 import { ProjectRow } from './ProjectRow';
 import { HoverReveal } from './HoverReveal';
-import type { Project } from '../../types';
+import type { Project } from '../types';
 import styles from './ProjectList.module.css';
 
 export function ProjectList() {
     const { t } = useTranslation();
     const [hoveredProject, setHoveredProject] = useState<Project | null>(null);
-    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+    const pointerX = useMotionValue(0);
+    const pointerY = useMotionValue(0);
 
     const handleMouseMove = (e: React.MouseEvent) => {
-        setMousePos({ x: e.clientX, y: e.clientY });
+        pointerX.set(e.clientX);
+        pointerY.set(e.clientY);
     };
 
     return (
@@ -53,7 +55,8 @@ export function ProjectList() {
                     <HoverReveal
                         key={hoveredProject.id}
                         project={hoveredProject}
-                        mousePos={mousePos}
+                        x={pointerX}
+                        y={pointerY}
                     />
                 )}
             </AnimatePresence>

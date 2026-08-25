@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue } from 'framer-motion';
 import styles from './CustomCursor.module.css';
 
@@ -9,6 +9,7 @@ import styles from './CustomCursor.module.css';
 export function CustomCursor() {
     const [isVisible, setIsVisible] = useState(false);
     const [isHover, setIsHover] = useState(false);
+    const visibleRef = useRef(false);
 
     const x = useMotionValue(0);
     const y = useMotionValue(0);
@@ -20,11 +21,20 @@ export function CustomCursor() {
         const onMove = (e: MouseEvent) => {
             x.set(e.clientX);
             y.set(e.clientY);
-            if (!isVisible) setIsVisible(true);
+            if (!visibleRef.current) {
+                visibleRef.current = true;
+                setIsVisible(true);
+            }
         };
 
-        const onEnter = () => setIsVisible(true);
-        const onLeave = () => setIsVisible(false);
+        const onEnter = () => {
+            visibleRef.current = true;
+            setIsVisible(true);
+        };
+        const onLeave = () => {
+            visibleRef.current = false;
+            setIsVisible(false);
+        };
 
         const onMouseOver = (e: MouseEvent) => {
             const target = e.target as Element;
@@ -45,7 +55,7 @@ export function CustomCursor() {
             document.removeEventListener('mouseleave', onLeave);
             document.removeEventListener('mouseover', onMouseOver);
         };
-    }, [x, y, isVisible]);
+    }, [x, y]);
 
     if (!isVisible) return null;
 

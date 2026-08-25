@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Arrow } from '../components/ui/Arrow';
-import { useAIChat } from '../context/AIChatContext';
+import { useChat } from '../features/chat/chat-context';
 import styles from './Home.module.css';
 
 /* Stagger animation variants */
@@ -33,7 +33,7 @@ export default function Home() {
     const { t } = useTranslation();
     const location = useLocation();
     const prefix = location.pathname.startsWith('/en') ? '/en' : '';
-    const { chatOpen, openChat } = useAIChat();
+    const { chatOpen, openChat } = useChat();
 
     return (
         <motion.section

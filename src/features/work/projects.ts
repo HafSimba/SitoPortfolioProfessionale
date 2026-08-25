@@ -1,9 +1,4 @@
-import type { Project } from '../types';
-
-/* ============================================================
-   Projects Data — Single source of truth.
-   Components must NEVER hardcode these values.
-   ============================================================ */
+import type { Project } from './types';
 
 export const projects: Project[] = [
     {
@@ -73,5 +68,6 @@ export const projects: Project[] = [
     },
 ];
 
-export const getProjectById = (id: string): Project | undefined =>
-    projects.find((p) => p.id === id);
+const projectsById = new Map(projects.map((project) => [project.id, project]));
+
+export const getProjectById = (id: string) => projectsById.get(id);

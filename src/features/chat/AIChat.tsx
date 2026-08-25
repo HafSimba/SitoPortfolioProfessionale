@@ -1,28 +1,17 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import ReactMarkdown from 'react-markdown';
-import { useAIChat } from '../../context/AIChatContext';
-import { streamChat, type ChatMessage } from '../../services/openrouter';
+import { useChat } from './chat-context';
+import { MessageContent } from './MessageContent';
+import { streamChat } from './openrouter';
+import type { ChatMessage, DisplayMessage } from './types';
 import styles from './AIChat.module.css';
-
-interface Message {
-    id: string;
-    role: 'user' | 'assistant';
-    content: string;
-    streaming?: boolean;
-}
 
 const WELCOME_IT = 'Ciao! Sono **Bittron**, la forma che vedi prendere vita nello spazio.\nChiedimi del lavoro di Gianluca, delle sue competenze o dei suoi progetti.';
 const WELCOME_EN = "Hey! I'm **Bittron**, the shape you see coming to life in the space.\nAsk me about Gianluca's work, skills or projects.";
 
 export function AIChat({ lang }: { lang: 'it' | 'en' }) {
-    const { closeChat, setPulsing } = useAIChat();
-    const navigate = useNavigate();
-    const location = useLocation();
-    const isEn = location.pathname.startsWith('/en');
-    const prefix = isEn ? '/en' : '';
-    const [messages, setMessages] = useState<Message[]>([
+    const { closeChat, setPulsing } = useChat();
+    const [messages, setMessages] = useState<DisplayMessage[]>([
         {
             id: 'welcome',
             role: 'assistant',
@@ -58,7 +47,7 @@ export function AIChat({ lang }: { lang: 'it' | 'en' }) {
         const text = input.trim();
         if (!text || isLoading) return;
 
-        const userMsg: Message = { id: Date.now().toString(), role: 'user', content: text };
+        const userMsg: DisplayMessage = { id: Date.now().toString(), role: 'user', content: text };
         const assistantId = (Date.now() + 1).toString();
 
         historyRef.current.push({ role: 'user', content: text });
@@ -169,32 +158,7 @@ export function AIChat({ lang }: { lang: 'it' | 'en' }) {
                                 )}
                                 <span className={styles.msgText}>
                                     {msg.role === 'assistant' ? (
-                                        <ReactMarkdown
-                                            components={{
-                                                p: ({ children }) => <div className={styles.mdParagraph}>{children}</div>,
-                                                a: ({ href, children }) => {
-                                                    // Internal site links (e.g. /contact, /work)
-                                                    if (href && (href.startsWith('/') || href.startsWith('#'))) {
-                                                        const target = prefix + href;
-                                                        return (
-                                                            <button
-                                                                className={styles.internalLink}
-                                                                onClick={() => { closeChat(); navigate(target); }}
-                                                            >
-                                                                {children}
-                                                            </button>
-                                                        );
-                                                    }
-                                                    return <a href={href} target="_blank" rel="noopener noreferrer" className={styles.mdLink}>{children}</a>;
-                                                },
-                                                strong: ({ children }) => <strong className={styles.mdStrong}>{children}</strong>,
-                                                em: ({ children }) => <em className={styles.mdEm}>{children}</em>,
-                                                code: ({ children }) => <code className={styles.mdCode}>{children}</code>,
-                                                li: ({ children }) => <li className={styles.mdLi}>{children}</li>,
-                                            }}
-                                        >
-                                            {msg.content || ''}
-                                        </ReactMarkdown>
+                                        <MessageContent content={msg.content} locale={lang} closeChat={closeChat} />
                                     ) : (
                                         msg.content
                                     )}

@@ -1,16 +1,24 @@
-/* ============================================================
-   OpenRouter API service — streaming chat completions
-   ============================================================ */
+import type { ChatMessage } from './types';
 
 const API_KEY: string = import.meta.env.VITE_OPENROUTER_API_KEY ?? '';
 const BASE_URL = 'https://openrouter.ai/api/v1';
 
-export interface ChatMessage {
-    role: 'user' | 'assistant' | 'system';
-    content: string;
+function parseEvent(event: string): string[] {
+    return event
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => line.startsWith('data:'))
+        .flatMap((line) => {
+            const payload = line.slice(5).trim();
+            if (!payload || payload === '[DONE]') return [];
+            const data = JSON.parse(payload) as {
+                choices?: Array<{ delta?: { content?: string } }>;
+            };
+            return data.choices?.[0]?.delta?.content ?? [];
+        });
 }
 
-export const SYSTEM_PROMPT: ChatMessage = {
+const SYSTEM_PROMPT: ChatMessage = {
     role: 'system',
     content: `Sei Bittron, l'assistente AI personale di Gianluca Giaffreda — Fullstack Developer Jr con tecnologie Cloud, UI/UX Designer e appassionato di AI.
 Rispondi in modo conciso, professionale e con personalità. Parla italiano o inglese a seconda della lingua dell'utente.
@@ -122,56 +130,10 @@ export async function streamChat(
             const events = buffer.split('\n\n');
             buffer = events.pop() ?? '';
 
-            for (const event of events) {
-                const lines = event
-                    .split('\n')
-                    .map((line) => line.trim())
-                    .filter((line) => line.startsWith('data:'));
-
-                for (const line of lines) {
-                    const payload = line.slice(5).trim();
-                    if (!payload || payload === '[DONE]') {
-                        continue;
-                    }
-
-                    const json = JSON.parse(payload) as {
-                        choices?: Array<{
-                            delta?: { content?: string };
-                        }>;
-                    };
-
-                    const chunk = json.choices?.[0]?.delta?.content ?? '';
-                    if (chunk) {
-                        onChunk(chunk);
-                    }
-                }
-            }
+            events.forEach((event) => parseEvent(event).forEach(onChunk));
         }
 
-        if (buffer.trim()) {
-            const lines = buffer
-                .split('\n')
-                .map((line) => line.trim())
-                .filter((line) => line.startsWith('data:'));
-
-            for (const line of lines) {
-                const payload = line.slice(5).trim();
-                if (!payload || payload === '[DONE]') {
-                    continue;
-                }
-
-                const json = JSON.parse(payload) as {
-                    choices?: Array<{
-                        delta?: { content?: string };
-                    }>;
-                };
-
-                const chunk = json.choices?.[0]?.delta?.content ?? '';
-                if (chunk) {
-                    onChunk(chunk);
-                }
-            }
-        }
+        parseEvent(buffer).forEach(onChunk);
 
         onDone();
     } catch (err) {

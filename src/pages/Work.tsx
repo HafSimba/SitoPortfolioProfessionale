@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { ProjectList } from '../components/work/ProjectList';
+import { ProjectList } from '../features/work/components/ProjectList';
 import { staggerContainer, fadeUp, fadeIn } from '../utils/animations';
 import styles from './Work.module.css';
 

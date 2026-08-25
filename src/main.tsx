@@ -5,10 +5,10 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import './styles/global.css'
 import './i18n'
-import AppLayout from './components/layout/AppLayout'
+import App from './app/App'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AppLayout />
+    <App />
   </StrictMode>,
 )

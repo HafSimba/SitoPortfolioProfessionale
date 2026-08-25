@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import type { Project } from '../../types';
+import { motion, type MotionValue } from 'framer-motion';
+import type { Project } from '../types';
 import styles from './HoverReveal.module.css';
 
 interface HoverRevealProps {
     project: Project;
-    mousePos: { x: number; y: number };
+    x: MotionValue<number>;
+    y: MotionValue<number>;
 }
 
 /** Builds a Microlink screenshot URL for any public page URL. */
@@ -20,7 +21,7 @@ function screenshotSrc(pageUrl: string): string {
  * for internal case studies.
  * Falls back to a styled card during loading or on error.
  */
-export function HoverReveal({ project, mousePos }: HoverRevealProps) {
+export function HoverReveal({ project, x, y }: HoverRevealProps) {
     const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
 
     const src = project.url ? screenshotSrc(project.url) : project.coverImage;
@@ -28,7 +29,7 @@ export function HoverReveal({ project, mousePos }: HoverRevealProps) {
     return (
         <motion.div
             className={styles.reveal}
-            style={{ left: mousePos.x, top: mousePos.y }}
+            style={{ left: x, top: y }}
             initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             exit={{ opacity: 0, scale: 0.85, rotate: 4 }}
