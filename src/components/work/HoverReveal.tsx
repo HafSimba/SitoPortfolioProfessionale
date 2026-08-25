@@ -16,13 +16,14 @@ function screenshotSrc(pageUrl: string): string {
 
 /**
  * Floating project preview that follows the cursor.
- * Shows a live Microlink screenshot of the project URL.
+ * Shows a live Microlink screenshot for external projects and the local cover
+ * for internal case studies.
  * Falls back to a styled card during loading or on error.
  */
 export function HoverReveal({ project, mousePos }: HoverRevealProps) {
     const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
 
-    const src = project.url ? screenshotSrc(project.url) : null;
+    const src = project.url ? screenshotSrc(project.url) : project.coverImage;
 
     return (
         <motion.div

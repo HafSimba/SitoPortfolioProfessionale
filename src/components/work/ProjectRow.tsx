@@ -27,7 +27,7 @@ export function ProjectRow({ project, onMouseEnter, onMouseLeave }: ProjectRowPr
                 variants={arrowVariants}
                 transition={{ type: 'spring', stiffness: 400, damping: 30 }}
             >
-                <Arrow variant={project.url ? 'up-right' : 'right'} />
+                <Arrow variant={project.url && !project.detailPath ? 'up-right' : 'right'} />
             </motion.span>
 
             {/* Project title */}
@@ -50,7 +50,7 @@ export function ProjectRow({ project, onMouseEnter, onMouseLeave }: ProjectRowPr
             whileHover="hover"
             data-cursor="hover"
         >
-            {project.url ? (
+            {project.url && !project.detailPath ? (
                 <a
                     href={project.url}
                     target="_blank"
@@ -62,7 +62,7 @@ export function ProjectRow({ project, onMouseEnter, onMouseLeave }: ProjectRowPr
                 </a>
             ) : (
                 <Link
-                    to={`${prefix}/work/${project.id}`}
+                    to={`${prefix}${project.detailPath ?? `/work/${project.id}`}`}
                     className={styles.link}
                     aria-label={`View project: ${project.title}`}
                 >

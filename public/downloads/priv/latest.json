@@ -1,0 +1,10 @@
+{
+  "packageName": "app.gianlucagiaffreda.priv",
+  "versionName": "1.0.0-beta.1",
+  "versionCode": 1,
+  "apk": "Priv-1.0.0-beta.1.apk",
+  "sha256": "5C98E82351CAE2EAC991DAF4C6A59CF360DC11CAF120DC9EFE1FF9A16FA1A879",
+  "sizeBytes": 5799450,
+  "certificateSha256": "2513BB55C46DF5A5512D49E25106BC29043EF45127DDE288CF4F9809509F653F",
+  "minimumAndroid": 24
+}

@@ -9,6 +9,7 @@ import { AIChatProvider } from '../../context/AIChatContext';
 const Home = lazy(() => import('../../pages/Home'));
 const Work = lazy(() => import('../../pages/Work'));
 const WorkDetail = lazy(() => import('../../pages/work/WorkDetail'));
+const PrivProject = lazy(() => import('../../pages/projects/PrivProject'));
 const About = lazy(() => import('../../pages/About'));
 const Contact = lazy(() => import('../../pages/Contact'));
 
@@ -40,6 +41,7 @@ function AppRoutes() {
                     <Route index element={<Home />} />
                     <Route path="work" element={<Work />} />
                     <Route path="work/:id" element={<WorkDetail />} />
+                    <Route path="projects/priv" element={<PrivProject />} />
                     <Route path="about" element={<About />} />
                     <Route path="contact" element={<Contact />} />
                 </Route>
@@ -49,6 +51,7 @@ function AppRoutes() {
                     <Route index element={<Home />} />
                     <Route path="work" element={<Work />} />
                     <Route path="work/:id" element={<WorkDetail />} />
+                    <Route path="projects/priv" element={<PrivProject />} />
                     <Route path="about" element={<About />} />
                     <Route path="contact" element={<Contact />} />
                 </Route>

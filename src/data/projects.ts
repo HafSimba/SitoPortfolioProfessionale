@@ -7,8 +7,21 @@ import type { Project } from '../types';
 
 export const projects: Project[] = [
     {
-        id: 'freccia-nera',
+        id: 'priv',
         order: 1,
+        title: 'Priv',
+        discipline: 'Android / Security / Kotlin',
+        year: 2026,
+        description:
+            'Vault multimediale Android completamente offline: cifra immagini e video sul dispositivo, li organizza in album e li ripristina nella galleria senza cloud, account o telemetria.',
+        credits: [],
+        coverImage: '/images/projects/priv-icon.png',
+        assets: [],
+        detailPath: '/projects/priv',
+    },
+    {
+        id: 'freccia-nera',
+        order: 2,
         title: 'FrecciaNera',
         discipline: 'Menù Ristorante / Web Development',
         year: 2026,
@@ -21,7 +34,7 @@ export const projects: Project[] = [
     },
     {
         id: 'cleanroom-italia',
-        order: 2,
+        order: 3,
         title: 'Cleanroom Italia',
         discipline: 'BAIT Service / Stagista',
         year: 2026,
@@ -34,7 +47,7 @@ export const projects: Project[] = [
     },
     {
         id: 'trainer-ai-delta',
-        order: 3,
+        order: 4,
         title: 'Progetto Tesina Corso ITS',
         discipline: 'Trainer AI Delta / Web Development',
         year: 2026,
@@ -47,7 +60,7 @@ export const projects: Project[] = [
     },
     {
         id: 'portfolio-interattivo',
-        order: 4,
+        order: 5,
         title: 'Portfolio Interattivo',
         discipline: 'ex Sito Portfolio / UX 3D Test',
         year: 2025,

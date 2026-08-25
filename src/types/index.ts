@@ -33,6 +33,7 @@ export interface Project {
     assets: MediaAsset[];
     darkTheme?: boolean; // Some projects impose a dark background
     url?: string; // External project URL (opens in new tab)
+    detailPath?: string; // Custom internal route for an extended case study
 }
 
 export type Locale = 'en' | 'it';
