@@ -4,7 +4,7 @@ export type ShapeKey = 'home' | 'work' | 'about' | 'contact';
 
 export function getShapeKey(pathname: string): ShapeKey {
     const p = pathname.replace(/^\/en/, '');
-    if (p.startsWith('/work')) return 'work';
+    if (p.startsWith('/work') || p.startsWith('/projects')) return 'work';
     if (p.startsWith('/about')) return 'about';
     if (p.startsWith('/contact')) return 'contact';
     return 'home';
