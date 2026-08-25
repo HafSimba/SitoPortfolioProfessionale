@@ -98,7 +98,7 @@ export async function streamChat(
                 'X-Title': 'Bittron - Gian Portfolio AI',
             },
             body: JSON.stringify({
-                model: 'nvidia/nemotron-3-nano-30b-a3b:free',
+                model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
                 messages: [SYSTEM_PROMPT, ...messages],
                 stream: true,
                 max_tokens: 400,
