@@ -2,7 +2,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Arrow } from '../components/ui/Arrow';
-import { useChat } from '../features/chat/chat-context';
 import styles from './Home.module.css';
 
 /* Stagger animation variants */
@@ -11,36 +10,24 @@ const container = {
     show: {
         transition: { staggerChildren: 0.1, delayChildren: 0.2 },
     },
-    /** "fly into screen" — elements zoom toward viewer and blur out */
-    fly: {
-        scale: 1.55,
-        opacity: 0,
-        filter: 'blur(18px)',
-        transition: {
-            duration: 0.55,
-            ease: [0.4, 0, 0.8, 1] as [number, number, number, number],
-        },
-    },
 };
 
 const item = {
     hidden: { opacity: 0, y: 24 },
     show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
-    fly: { opacity: 0, y: -30, transition: { duration: 0.4, ease: [0.4, 0, 1, 1] as [number, number, number, number] } },
 };
 
 export default function Home() {
     const { t } = useTranslation();
     const location = useLocation();
     const prefix = location.pathname.startsWith('/en') ? '/en' : '';
-    const { chatOpen, openChat } = useChat();
 
     return (
         <motion.section
             className={`container ${styles.hero}`}
             variants={container}
             initial="hidden"
-            animate={chatOpen ? 'fly' : 'show'}
+            animate="show"
             exit={{ opacity: 0, transition: { duration: 0.3 } }}
             key="home"
             style={{ transformOrigin: 'center center' }}
@@ -84,19 +71,6 @@ export default function Home() {
                     {t('home.cta_about')}
                     <Arrow variant="right" className={styles.ctaArrow} />
                 </Link>
-            </motion.div>
-
-            {/* AI chat trigger */}
-            <motion.div variants={item}>
-                <button
-                    className={`${styles.cta} ${styles.ctaAI}`}
-                    onClick={openChat}
-                    data-cursor="hover"
-                    aria-label={t('home.cta_ai')}
-                >
-                    <span className={styles.aiDot} aria-hidden="true" />
-                    {t('home.cta_ai')}
-                </button>
             </motion.div>
         </motion.section>
     );

@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { ChatProvider } from '../features/chat/ChatProvider';
 import { ThemeProvider } from '../features/theme/ThemeProvider';
 import { AppShell } from './AppShell';
 
@@ -34,11 +33,9 @@ function AppRoutes() {
 export default function App() {
     return (
         <ThemeProvider>
-            <ChatProvider>
-                <BrowserRouter>
-                    <AppRoutes />
-                </BrowserRouter>
-            </ChatProvider>
+            <BrowserRouter>
+                <AppRoutes />
+            </BrowserRouter>
         </ThemeProvider>
     );
 }

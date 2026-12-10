@@ -20,8 +20,6 @@ export default defineConfig({
           'router-vendor': ['react-router-dom'],
           // i18n (translations JSON are already split per locale)
           'i18n-vendor': ['i18next', 'react-i18next'],
-          // Markdown renderer (used only in AIChat)
-          'markdown-vendor': ['react-markdown'],
         },
       },
     },

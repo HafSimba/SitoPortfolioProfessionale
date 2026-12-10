@@ -5,7 +5,6 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { CustomCursor } from '../components/cursor/CustomCursor';
 import { Footer } from '../components/layout/Footer';
 import { Header } from '../components/layout/Header';
-import { useChat } from '../features/chat/chat-context';
 import { useTheme } from '../features/theme/theme-context';
 import { useLenis } from '../hooks/useLenis';
 import { getLocale } from '../utils/locale';
@@ -16,14 +15,10 @@ const WebGLBackground = lazy(() =>
         default: module.WebGLBackground,
     })),
 );
-const AIChat = lazy(() =>
-    import('../features/chat/AIChat').then((module) => ({ default: module.AIChat })),
-);
 
 export function AppShell() {
     const location = useLocation();
     const { i18n } = useTranslation();
-    const { chatOpen, pulsingRef } = useChat();
     const { theme } = useTheme();
     const themeRef = useRef(theme);
     const shapeRef = useRef<ShapeKey>(getShapeKey(location.pathname));
@@ -49,7 +44,7 @@ export function AppShell() {
                 Portfolio di Gianluca Giaffreda — Gian
             </p>
             <Suspense fallback={null}>
-                <WebGLBackground pulsingRef={pulsingRef} themeRef={themeRef} shapeRef={shapeRef} />
+                <WebGLBackground themeRef={themeRef} shapeRef={shapeRef} />
             </Suspense>
             <CustomCursor />
             <div className="site-wrapper">
@@ -61,13 +56,6 @@ export function AppShell() {
                 </main>
                 <Footer />
             </div>
-            <AnimatePresence>
-                {chatOpen ? (
-                    <Suspense fallback={null}>
-                        <AIChat key="ai-chat" lang={locale} />
-                    </Suspense>
-                ) : null}
-            </AnimatePresence>
         </>
     );
 }
